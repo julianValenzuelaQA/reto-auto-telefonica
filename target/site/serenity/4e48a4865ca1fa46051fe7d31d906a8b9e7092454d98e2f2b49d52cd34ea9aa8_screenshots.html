@@ -1,0 +1,248 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>Screenshots</title>
+
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="57x57" href="apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.css">
+<!-- JQuery -->
+<script type="text/javascript" src="scripts/jquery-1.11.1.min.js"></script><!-- Required Stylesheets -->
+<link href="bootstrap-treeview/dist/bootstrap-treeview.min.css" rel="stylesheet">
+
+<!-- Required Javascript -->
+<script src="bootstrap-treeview/dist/bootstrap-treeview.min.js"></script><!-- DataTables -->
+<link type="text/css" href="datatables/1.13.1/datatables.min.css" rel="stylesheet" />
+<script type="text/javascript" src="datatables/1.13.1/datatables.min.js"></script>
+<script type="text/javascript" src="datatables/1.13.1/time-elapsed-dhms.js"></script>
+
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<script src="bootstrap/js/bootstrap.min.js"></script>
+
+
+<script>
+    jQuery.fn.dataTable.ext.type.order['time-elapsed-dhms-pre'] = function(data) {
+
+        var matches = data.match(/^(\d+(?:\.\d+)?)\s*([a-z]+)/i);
+        var multipliers = {
+            ms: 1,
+            s: 1000,
+            m: 60000,
+            h: 3600000,
+            d: 86400000
+        };
+
+        if (matches) {
+            var multiplier = multipliers[matches[2].toLowerCase()];
+            return parseFloat(matches[1]) * multiplier;
+        } else {
+            return -1;
+        };
+    };
+</script>
+<link rel="stylesheet" href="css/core.css"/>
+<link rel="stylesheet" href="css/link.css"/>
+<link type="text/css" media="screen" href="css/screen.css" rel="Stylesheet"/>
+<!--CHART.JS-->
+<script src="chartjs/chart.js"></script>
+<script src="chartjs/chartjs-plugin-datalabels@2.0.0"></script>
+<script src="chartjs/patternomaly.min.js"></script>
+<script>
+    // Register the plugin to all charts:
+    Chart.register(ChartDataLabels);
+</script>
+<!-- Nivo Slider -->
+<link rel="stylesheet" href="nivo-slider/3.2/nivo-slider.css" type="text/css" media="screen" />
+<link rel="stylesheet" href="nivo-slider/3.2/themes/default/default.css" type="text/css" media="screen" />
+<script src="nivo-slider/3.2/jquery.nivo.slider.pack.js" type="text/javascript"></script>
+
+    <script type="text/javascript">
+
+        function getUrlVars() {
+            var vars = {};
+            var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function (m, key, value) {
+                vars[key] = value;
+            });
+            return vars;
+        }
+
+        var screenshotIndex = getUrlVars()["screenshot"];
+
+        $(window).load(function () {
+            $('#slider').nivoSlider({
+                startSlide: screenshotIndex,
+                effect: 'fade',
+                animSpeed: 200,
+                manualAdvance: true
+            });
+        });
+
+        $(window).keydown(function(e) {
+            switch(e.which) {
+                case 37:
+                    $('a.nivo-prevNav').click();
+                    break;
+                case 39:
+                    $('a.nivo-nextNav').click();
+                    break;
+            }
+        });
+    </script>
+
+</head>
+
+<body>
+<div id="topheader">
+    <div id="topbanner">
+        <div id="logo"><a href="index.html"><img src="images/serenity-logo.png" border="0"/></a></div>
+        <div id="projectname-banner" style="float:right">
+            <span class="projectname">
+                <span class="projecttitle">Serenity BDD Report</span>
+                <span class="projectsubtitle"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="middlecontent">
+    <div id="contenttop">
+        <div class="middlebg">
+            <span class="breadcrumbs">
+                <a href="index.html">Home</a>
+                > <span class="truncate-40"><a
+                    href="cb14602a1c7b1f5ab776d0b57d754467e427015d53e4d24a18b1e886f46a68a9.html">Selecci&oacute;n De Fechas En El Calendario</a></span>
+                > <span class="truncate-60"><a
+                    href="4e48a4865ca1fa46051fe7d31d906a8b9e7092454d98e2f2b49d52cd34ea9aa8.html">Selecci&oacute;n de una fecha espec&iacute;fica en un mes diferente </a></span>
+                > Screenshots
+            </span>
+        </div>
+        <div class="rightbg"></div>
+    </div>
+
+    <div class="clr"></div>
+
+    <!--/* starts second table*/-->
+<div>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="active">
+            <a href="#"><i class="bi bi-journal-check"></i> Overall Test Results</a>
+        </li>
+        <li >
+            <a href="capabilities.html"><i class="bi bi-journal-text"></i> Requirements</a>
+        </li>
+        <li >
+            <a href="576946480b52ad056d6f5bddf874399c83582ecf90963cc074a14c70580e7d9f.html"><i class="bi bi-chat-text"></i> Features</a>
+        </li>
+    </ul>
+    <span class="date-and-time"><a href="build-info.html"><i class="bi bi-info-circle"></i></a> Report generated 29-08-2025 11:41</span>
+    <br style="clear:left"/>
+</div>
+
+    <div class="clr"></div>
+
+
+    <div id="contentbody">
+        <div class="titlebar">
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td>
+                            <div>
+                                <h3 class="discreet-story-header">
+                                    <i class="fs-2 bi bi-chat-left-quote large-icon"></i>
+                                    <span class="story-header-title">Selección De Fechas En El Calendario </span>
+                                    <span class="badge tag-badge" style="">Feature</span>
+                                </h3>
+
+                                <div class="discreet-requirement-narrative-title">
+                                
+                                </div>
+                            </div>
+
+                        </td>
+                        <td valign="top" align="right">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="story-title">
+                <table class="outcome-header">
+                    <tr>
+                        <td colspan="2" class="test-title-bar">
+                            <span class="outcome-icon"><a href='##beforetable'><i class='bi bi-check-circle-fill success-icon fa-2x' title='SUCCESS'></i></a></span>
+                            <span class="test-case-title">
+                                <span class="success-color">Selecci&oacute;n de una fecha espec&iacute;fica en un mes diferente
+                                    <span class="related-issue-title"></span>
+                                </span>
+                            </span>
+
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="clr"></div>
+
+
+    <div id="beforetable"></div>
+    <div id="contenttilttle">
+        <div class="slider-wrapper theme-default">
+            <div id="slider">
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Given que abro la p&aacute;gina principal de JQuery Datepicker" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Usuario open home page" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Usuario opens the browser at https://jqueryui.com/datepicker/" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Usuario open home page (completed)" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Given que abro la p&aacute;gina principal de JQuery Datepicker (completed)" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" When hago clic en el la fecha" width="1920"/>
+                <img src="fb71aacecd3bc83b1167119714e9bfcf2f3df20043b09509f4c8e951d61becfc.png" title=" Usuario change frame" width="1920"/>
+                <img src="3997f9f3d008df38512637a7229653f9ba4db32d832ffdc2e0b313e5311692d0.png" title=" Usuario click web element" width="1920"/>
+                <img src="3997f9f3d008df38512637a7229653f9ba4db32d832ffdc2e0b313e5311692d0.png" title=" Usuario clicks on Data picker" width="1920"/>
+                <img src="8bc195bf5976eedfaa81d8c8711a8d6945b5573e15e2fe5cc57591dcd2e4be04.png" title=" Usuario clicks on Data picker (completed)" width="1920"/>
+                <img src="3997f9f3d008df38512637a7229653f9ba4db32d832ffdc2e0b313e5311692d0.png" title=" Usuario click web element (completed)" width="1920"/>
+                <img src="3997f9f3d008df38512637a7229653f9ba4db32d832ffdc2e0b313e5311692d0.png" title=" When hago clic en el la fecha (completed)" width="1920"/>
+                <img src="8bc195bf5976eedfaa81d8c8711a8d6945b5573e15e2fe5cc57591dcd2e4be04.png" title=" And navega al pr&oacute;ximo mes" width="1920"/>
+                <img src="8bc195bf5976eedfaa81d8c8711a8d6945b5573e15e2fe5cc57591dcd2e4be04.png" title=" Usuario click web element" width="1920"/>
+                <img src="be2e74a566335c65eecf39c7d7fda61d1b5a325fdb5443ce1b5368d2be0b7022.png" title=" Usuario clicks on Flecha mes siguiente" width="1920"/>
+                <img src="a185ba27d76c6768301bdeb8760de148d1310d05e4b07c2f7572517b0c5ac941.png" title=" Usuario clicks on Flecha mes siguiente (completed)" width="1920"/>
+                <img src="be2e74a566335c65eecf39c7d7fda61d1b5a325fdb5443ce1b5368d2be0b7022.png" title=" Usuario click web element (completed)" width="1920"/>
+                <img src="be2e74a566335c65eecf39c7d7fda61d1b5a325fdb5443ce1b5368d2be0b7022.png" title=" And navega al pr&oacute;ximo mes (completed)" width="1920"/>
+                <img src="a185ba27d76c6768301bdeb8760de148d1310d05e4b07c2f7572517b0c5ac941.png" title=" And selecciona el d&iacute;a 10 del pr&oacute;ximo mes" width="1920"/>
+                <img src="a185ba27d76c6768301bdeb8760de148d1310d05e4b07c2f7572517b0c5ac941.png" title=" Usuario click web element" width="1920"/>
+                <img src="a185ba27d76c6768301bdeb8760de148d1310d05e4b07c2f7572517b0c5ac941.png" title=" Usuario clicks on d&iacute;a 10 del calendari" width="1920"/>
+                <img src="91ce01287e08987cd5be6440cd8429e52d57036a74e7533924f06cdb07696d37.png" title=" Usuario clicks on d&iacute;a 10 del calendari (completed)" width="1920"/>
+                <img src="91ce01287e08987cd5be6440cd8429e52d57036a74e7533924f06cdb07696d37.png" title=" Usuario click web element (completed)" width="1920"/>
+                <img src="91ce01287e08987cd5be6440cd8429e52d57036a74e7533924f06cdb07696d37.png" title=" And selecciona el d&iacute;a 10 del pr&oacute;ximo mes (completed)" width="1920"/>
+                <img src="91ce01287e08987cd5be6440cd8429e52d57036a74e7533924f06cdb07696d37.png" title=" Then la fecha seleccionada es correcta" width="1920"/>
+                <img src="91ce01287e08987cd5be6440cd8429e52d57036a74e7533924f06cdb07696d37.png" title=" Then la fecha seleccionada es correcta should be (true): <span class='success-color'>SUCCESS</span>" width="1920"/>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<div id="beforefooter"></div>
+<div id="bottomfooter">
+    <span class="version">Serenity BDD version 3.6.12</span>
+</div>
+</body>
+</html>

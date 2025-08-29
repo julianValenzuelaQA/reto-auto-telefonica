@@ -1,0 +1,51 @@
+plugins {
+    id 'java-library'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.2.34'
+}
+
+sourceCompatibility = '17'
+targetCompatibility = '17'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+ext {
+    serenityVersion = '3.6.12'
+    poiVersion = '5.2.3'
+    slf4jVersion = '2.0.9'
+    webdriverManagerVersion = '5.6.3'
+    javafakerVersion = '1.0.2'
+}
+
+dependencies {
+    testImplementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+
+    testImplementation "io.cucumber:cucumber-java:7.14.0"
+    testImplementation "io.cucumber:cucumber-junit:7.14.0"
+
+    implementation "org.assertj:assertj-core:3.24.2"
+    implementation "org.apache.poi:poi:${poiVersion}"
+    implementation "org.apache.poi:poi-ooxml:${poiVersion}"
+    implementation "org.slf4j:slf4j-simple:${slf4jVersion}"
+    implementation "org.slf4j:slf4j-nop:${slf4jVersion}"
+    implementation "com.github.javafaker:javafaker:${javafakerVersion}"
+
+    testImplementation "io.github.bonigarcia:webdrivermanager:${webdriverManagerVersion}"
+    testImplementation "org.seleniumhq.selenium:selenium-java:4.19.1"
+}
+
+test {
+    testLogging {
+        showStandardStreams = true
+        events "passed", "skipped", "failed"
+    }
+    systemProperties System.getProperties()
+    systemProperty "cucumber.filter.tags", System.getProperty("cucumber.filter.tags")
+    finalizedBy 'aggregate'
+}
