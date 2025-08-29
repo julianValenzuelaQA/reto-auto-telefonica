@@ -32,13 +32,5 @@ public class SelectAnotherDateStepDefinitions {
                 ClickWebElement.on(HomePage.DAY_10)
         );
     }
-    @Then("la fecha seleccionada es correcta")
-    public void laFechaSeleccionadaEsCorrecta() {
-        theActorInTheSpotlight().should(
-                seeThat("la fecha seleccionada es correcta",
-                        VerifyDate.on("09/10/2025"),
-                        equalTo(true)
-                )
-        );
-    }
+
 }

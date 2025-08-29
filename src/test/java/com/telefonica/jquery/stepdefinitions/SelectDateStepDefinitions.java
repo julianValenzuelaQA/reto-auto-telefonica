@@ -1,7 +1,6 @@
 package com.telefonica.jquery.stepdefinitions;
 
 import com.telefonica.jquery.interactions.ClickWebElement;
-import com.telefonica.jquery.interactions.ClickWithJS;
 import com.telefonica.jquery.questions.VerifyDate;
 import com.telefonica.jquery.tasks.ChangeFrame;
 import com.telefonica.jquery.tasks.OpenHomePage;
@@ -44,15 +43,17 @@ public class SelectDateStepDefinitions {
                 ClickWebElement.on(HomePage.DAY)
         );
     }
-    @Then("debería ver la fecha seleccionada en el campo de texto")
-    public void deberíaVerLaFechaSeleccionadaEnElCampoDeTexto() {
 
+    @Then("debería ver la fecha seleccionada {string} en el campo de texto")
+    public void deberíaVerLaFechaSeleccionadaEnElCampoDeTexto(String date) {
+
+        System.out.println();
         theActorInTheSpotlight().should(
                 seeThat("la fecha seleccionada es correcta",
-                        VerifyDate.on("08/15/2025"),
+                        VerifyDate.on(date),
                         equalTo(true)
                 )
         );
-
     }
+
 }

@@ -6,4 +6,4 @@ Feature:  Selección de fechas en el calendario
     When hago clic en el la fecha
     And navega al próximo mes
     And selecciona el día 10 del próximo mes
-    Then la fecha seleccionada es correcta
+    Then debería ver la fecha seleccionada "10/10/2025" en el campo de texto

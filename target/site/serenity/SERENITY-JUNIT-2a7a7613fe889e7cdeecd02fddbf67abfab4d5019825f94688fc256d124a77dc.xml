@@ -1,1 +1,1 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Selección de fecha en el calendario de JQueryUI" skipped="0" tests="1" time="12.62" timestamp="2025-08-29 11:22:47"><testcase name="Selección del día 15 del mes actual"/></testsuite>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><testsuite errors="0" failures="0" name="Selección de fecha en el calendario de JQueryUI" skipped="0" tests="1" time="25.62" timestamp="2025-08-29 12:25:00"><testcase name="Selección del día 15 del mes actual"/></testsuite>
